@@ -1,0 +1,55 @@
+RewriteEngine on
+
+# Redirect to domain without www.
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule .* http://%1%{REQUEST_URI} [R=301,L]
+# Same for HTTPS:
+RewriteCond %{HTTPS} on
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule .* https://%1%{REQUEST_URI} [R=301,L]
+
+# No trailing slash
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)/$ /$1 [L,R] # <- for test, for prod use [L,R=301]
+
+# 301 Redirect URLs.
+Redirect 301 /properties/feed /properties.html
+Redirect 301 /properties /properties.html
+Redirect 301 /property/feed /properties.html
+Redirect 301 /property /properties.html
+Redirect 301 /contact /contact.html
+Redirect 301 /pricing /pricing.html
+Redirect 301 /location /location.html
+Redirect 301 /terms-of-use /terms.html
+Redirect 301 /privacy-policy /privacy.html
+
+Redirect 301 /property/the-oasis /4-bedroom-kuala-lumpur-apartment-for-rent-27-oasis.html
+Redirect 301 /property/the-reach /3-bedroom-kuala-lumpur-apartment-for-rent-31-reach.html
+Redirect 301 /property/the-vogue /3-bedroom-kuala-lumpur-apartment-for-rent-15-vogue.html
+Redirect 301 /property/the-skyline /4-bedroom-kuala-lumpur-apartment-for-rent-14-skyline.html
+
+Redirect 301 /property/the-treetops /4-bedroom-kuala-lumpur-apartment-for-rent-27-oasis.html
+Redirect 301 /property/the-view /3-bedroom-kuala-lumpur-apartment-for-rent-31-reach.html
+Redirect 301 /property/the-towers /3-bedroom-kuala-lumpur-apartment-for-rent-31-reach.html
+
+Redirect 301 /facilities /properties.html
+Redirect 301 /terms-of-use /terms.html
+Redirect 301 /apartments /properties.html
+Redirect 301 /contact-us /contact.html
+Redirect 301 /book /contact.html
+Redirect 301 /about /about.html
+Redirect 301 /chat /contact.html
+Redirect 301 /search.php /properties.html
+Redirect 301 /kuala-lumpur-villas /kuala-lumpur-villas.html
+Redirect 301 /facilities/ /properties.html
+Redirect 301 /marker/three-little-birds-coffee/map-coffee /location.html
+
+Redirect 301 /The-Oasis.html /4-bedroom-kuala-lumpur-apartment-for-rent-27-oasis.html
+Redirect 301 /The-Reach.html /3-bedroom-kuala-lumpur-apartment-for-rent-31-reach.html
+Redirect 301 /The-Towers.html /3-bedroom-kuala-lumpur-apartment-for-rent-31-reach.html
+Redirect 301 /The-Vogue.html /3-bedroom-kuala-lumpur-apartment-for-rent-15-vogue.html
+Redirect 301 /The-Skyline.html /4-bedroom-kuala-lumpur-apartment-for-rent-14-skyline.html
+Redirect 301 /The-Treetops.html /4-bedroom-kuala-lumpur-apartment-for-rent-27-oasis.html
+Redirect 301 /The-View.html /3-bedroom-kuala-lumpur-apartment-for-rent-31-reach.html
+
