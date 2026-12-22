@@ -1,0 +1,48 @@
+name: Publish Kuala Lumpur Condo LIVE to Sirv
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sirv-kualalumpurcondo-live
+  cancel-in-progress: false
+
+jobs:
+  publish-live:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Folder in the jake Sirv account that the custom domain points at.
+      # deploy_sirv.py must prefix every upload path with this.
+      SIRV_TARGET_DIR: /kualalumpurcondo
+    steps:
+      - name: Check out website files
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Check publishable site files
+        env:
+          SIRV_BASE_SHA: ${{ github.event.before }}
+        run: python3 .github/scripts/deploy_sirv.py --dry-run
+
+      - name: Upload to Sirv live website folder
+        env:
+          SIRV_BASE_SHA: ${{ github.event.before }}
+          SIRV_CLIENT_ID: ${{ secrets.SIRV_CLIENT_ID }}
+          SIRV_CLIENT_SECRET: ${{ secrets.SIRV_CLIENT_SECRET }}
+        run: python3 .github/scripts/deploy_sirv.py
+
+      - name: Summary
+        if: success()
+        run: |
+          echo '### Kuala Lumpur Condo live deployment' >> "$GITHUB_STEP_SUMMARY"
+          echo 'https://jake.sirv.com/kualalumpurcondo/index.html' >> "$GITHUB_STEP_SUMMARY"
+          echo 'New or modified files are uploaded on push. Manual runs upload all.' >> "$GITHUB_STEP_SUMMARY"
