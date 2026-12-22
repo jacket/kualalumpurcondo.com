@@ -1,4 +1,4 @@
 User-Agent: *
 Disallow: 
 
-Sitemap: http://kualalumpurcondo.com/sitemap.xml
+Sitemap: https://kualalumpurcondo.com/sitemap.xml
