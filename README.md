@@ -4,7 +4,7 @@ Static website for Kuala Lumpur apartments for rent.
 
 - **Live:** https://kualalumpurcondo.com (custom domain on the jake Sirv account, folder `/kualalumpurcondo`)
 - **Preview:** https://jake.sirv.com/kualalumpurcondo/index.html
-- **Deploy:** push to `main`. GitHub Actions runs `.github/scripts/deploy_sirv.py` and uploads new or changed files to `/kualalumpurcondo`. A manual run uploads everything.
+- **Deploy:** push to `main`. GitHub Actions runs `.github/scripts/deploy_sirv.py`, which uploads new or changed files to `/kualalumpurcondo` and deletes files removed from the repo. A manual run uploads everything (and deletes nothing).
 - **Media:** photos, floor plans and PDFs live only on Sirv (`/kualalumpurcondo/`) and are not stored in this repo.
 
 ## Secrets
