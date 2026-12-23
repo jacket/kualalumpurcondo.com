@@ -101,4 +101,34 @@
     go(0);
     start();
   });
+  /* Contact form: send to Web3Forms in the background and show the result */
+  document.querySelectorAll('form.contact-form').forEach(function (form) {
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button[type="submit"]');
+    form.addEventListener('submit', function (e) {
+      if (!window.fetch || !window.FormData) return; // plain POST fallback
+      e.preventDefault();
+      button.disabled = true;
+      status.className = 'form-status';
+      status.textContent = 'Sending...';
+      fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new FormData(form)
+      })
+        .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+        .then(function (data) {
+          if (!data.success) throw new Error(data.message || 'Send failed');
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = "Thank you - we've received your enquiry and will reply within 24 hours.";
+          if (window.gtag) window.gtag('event', 'generate_lead', { form_name: 'contact' });
+        })
+        .catch(function () {
+          status.className = 'form-status error';
+          status.textContent = 'Sorry, your message could not be sent. Please email info@kualalumpurcondo.com or message us on WhatsApp.';
+        })
+        .then(function () { button.disabled = false; });
+    });
+  });
 })();

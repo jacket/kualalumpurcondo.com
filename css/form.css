@@ -1,0 +1,22 @@
+/* Contact form (posts to Web3Forms; js/main.js sends it without leaving the page) */
+.contact-form { max-width: 520px; margin: 0 0 30px; }
+.contact-form label { display: block; margin: 14px 0 4px; font-size: .95em; color: #333; }
+.contact-form label span { color: #ba931c; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  box-sizing: border-box; width: 100%; padding: 10px; font: inherit; color: #333;
+  background: #fff; border: 1px solid #ccc; border-radius: 4px;
+}
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+  outline: 2px solid #ba931c; outline-offset: 0; border-color: #ba931c;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form button {
+  margin-top: 18px; padding: 10px 22px; font: inherit; color: #fff; cursor: pointer;
+  background: #ba931c; border: 0; border-radius: 7px;
+}
+.contact-form button:hover, .contact-form button:focus-visible { background: #e0a800; }
+.contact-form button[disabled] { opacity: .6; cursor: default; }
+.contact-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-status { margin: 12px 0 0; min-height: 1.4em; }
+.form-status.ok { color: #2e7d32; }
+.form-status.error { color: #c62828; }

@@ -37,6 +37,7 @@
 
 <link rel="stylesheet" href="css/normalize.css">
 <link rel="stylesheet" href="css/basic-style.css">
+<link rel="stylesheet" href="css/form.css">
 <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css" integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
 
 <!-- end CSS-->
@@ -109,8 +110,39 @@
 <div class="row">
 <div class="grid_6">
 <h2 class="first-header">Contact form</h2>
-<script async src="https://static.zotabox.com/a/9/a9f40c4bdb5b455f894c01d39671d58e/widgets.js"></script>
-<div id="zbwid-9442e72b" style="align:left; margin-top:-20px"></div>
+<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY">
+  <input type="hidden" name="subject" value="Enquiry from kualalumpurcondo.com">
+  <input type="hidden" name="from_name" value="Kuala Lumpur Condo website">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <label for="cf-name">Name <span aria-hidden="true">*</span></label>
+  <input id="cf-name" type="text" name="name" autocomplete="name" required>
+
+  <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+  <input id="cf-email" type="email" name="email" autocomplete="email" required>
+
+  <label for="cf-phone">Phone or WhatsApp</label>
+  <input id="cf-phone" type="tel" name="phone" autocomplete="tel">
+
+  <label for="cf-apartment">Apartment</label>
+  <select id="cf-apartment" name="apartment">
+    <option value="Not sure yet">Not sure yet</option>
+    <option>The Oasis (4 bedrooms)</option>
+    <option>The Reach (3 bedrooms)</option>
+    <option>The Vogue (3 bedrooms)</option>
+    <option>The Skyline (4 bedrooms)</option>
+  </select>
+
+  <label for="cf-dates">Dates and length of stay</label>
+  <input id="cf-dates" type="text" name="dates" placeholder="e.g. from 1 March, 3 months">
+
+  <label for="cf-message">Message <span aria-hidden="true">*</span></label>
+  <textarea id="cf-message" name="message" rows="6" required></textarea>
+
+  <button type="submit">Send enquiry</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
 </div>
 
 <div class="grid_6">
