@@ -2,7 +2,7 @@
 
 Static website for Kuala Lumpur apartments for rent.
 
-- **Live:** https://kualalumpurcondo.com (custom domain on the jake Sirv account, folder `/kualalumpurcondo`)
+- **Live:** https://www.kualalumpurcondo.com (Sirv additional domain `kualalumpurcondo.sirv.com` in the jake account, root folder `/kualalumpurcondo`; the bare domain 301-redirects to www via Porkbun URL forwarding)
 - **Preview:** https://jake.sirv.com/kualalumpurcondo/index.html
 - **Deploy:** push to `main`. GitHub Actions runs `.github/scripts/deploy_sirv.py`, which uploads new or changed files to `/kualalumpurcondo` and deletes files removed from the repo. A manual run uploads everything (and deletes nothing).
 - **Media:** photos, floor plans and PDFs live only on Sirv (`/kualalumpurcondo/`) and are not stored in this repo.
@@ -13,7 +13,7 @@ Static website for Kuala Lumpur apartments for rent.
 
 ## Old redirects
 
-The old server used `.htaccess` 301 redirects, which Sirv does not read. Canonical host was the bare domain (www redirected to it).
+The old server used `.htaccess` 301 redirects, which Sirv does not read. Canonical host was the bare domain then; it is now www.
 
 | Old URL | Redirected to |
 |---|---|
